@@ -1,4 +1,5 @@
 #include "array.h"
+#include "memory.h"
 
 #include <stddef.h>
 #include <stdint.h>
@@ -13,8 +14,8 @@ void initArray(DynamicArray* array) {
 
 void writeIntoArray(DynamicArray* array, uint8_t value) {
     if(array -> capacity < array -> count + 1) {
-        array -> capacity = array -> capacity < 8 ? 8 : array -> capacity * 2;
-        array -> values = realloc(array -> values, sizeof(uint8_t) * array -> capacity);
+        array -> capacity = GROW_CAPACITY(array -> capacity);
+        array -> values = GROW_ARRAY(uint8_t, array -> values, array -> capacity);
     }
 
     array -> values[array -> count] = value;
